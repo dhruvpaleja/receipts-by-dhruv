@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f4f3f7;
+  --color-ink: #1c1427;
+  --color-mute: #5e5869;
+  --color-line: #dcd8e3;
+  --color-accent: #4b3cf0;
+  --color-go: #1d8a57;
+  --color-warn: #b06a00;
+  --color-stop: #c8392e;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+@layer components {
+  .btn { border: 1px solid var(--color-line); border-radius: 6px; padding: 5px 11px; font-size: 14px; background: #fff; }
+  .btn:hover { border-color: var(--color-ink); }
+}
+
+/* The receipt: white paper with torn top and bottom edges. */
+.receipt {
+  background: #fff;
+  -webkit-mask: linear-gradient(#000 0 0) center / 100% calc(100% - 20px) no-repeat,
+    radial-gradient(circle at 6px 10px, transparent 5px, #000 5.5px) top / 12px 10px repeat-x,
+    radial-gradient(circle at 6px 0, transparent 5px, #000 5.5px) bottom / 12px 10px repeat-x;
+  mask: linear-gradient(#000 0 0) center / 100% calc(100% - 20px) no-repeat,
+    radial-gradient(circle at 6px 10px, transparent 5px, #000 5.5px) top / 12px 10px repeat-x,
+    radial-gradient(circle at 6px 0, transparent 5px, #000 5.5px) bottom / 12px 10px repeat-x;
+  padding-top: 26px !important; padding-bottom: 26px !important;
+  filter: drop-shadow(0 1px 0 var(--color-line));
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
